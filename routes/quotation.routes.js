@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const c = require('../controllers/quotationController');
+const { protect, adminOnly } = require('../middleware/auth');
+r.use(protect, adminOnly);
+r.get('/', c.list);
+r.post('/', c.create);
+r.get('/:id', c.get);
+r.put('/:id', c.update);
+r.delete('/:id', c.remove);
+r.get('/:id/pdf', c.pdf);
+r.post('/:id/send', c.sendEmail);
+module.exports = r;

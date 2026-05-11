@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const Product = require('../models/Product');
+const f = require('../controllers/crudFactory');
+const { protect, adminOnly } = require('../middleware/auth');
+r.get('/', f.list(Product));
+r.get('/:id', f.get(Product));
+r.post('/', protect, adminOnly, f.create(Product));
+r.put('/:id', protect, adminOnly, f.update(Product));
+r.delete('/:id', protect, adminOnly, f.remove(Product));
+module.exports = r;
